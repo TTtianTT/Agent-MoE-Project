@@ -1,0 +1,6 @@
+numpy>=1.26
+openai>=1.30
+PyYAML>=6.0
+torch>=2.2
+sentence-transformers>=3.0
+datasets>=2.19

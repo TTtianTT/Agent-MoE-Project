@@ -1,0 +1,82 @@
+seed: 7
+max_steps: 3
+stop_on_final: true
+router:
+  embedding_dim: 384
+  top_k: 2
+  noise_std_init: 0.25
+  load_balance_alpha: 0.01
+  entropy_alpha: 0.001
+  temperature: 1.0
+embedder:
+  backend: sentence-transformers
+  model_name: sentence-transformers/all-MiniLM-L6-v2
+  device: cpu
+  cache_dir: .agent_moe/cache/embeddings
+  max_state_chars: 6000
+  max_trajectory_steps: 4
+  max_memory_items: 8
+  fallback_hash_dim: 384
+memory:
+  mem_topk: 5
+  episodic_capacity: 64
+  item_char_budget: 512
+  total_char_budget: 4096
+  summary_char_budget: 1024
+  compression_trigger_chars: 3000
+  compression_interval: 2
+  dedup: true
+  ttl_seconds: null
+  reset_each_task: true
+  cache_dir: .agent_moe/cache/tools
+llm:
+  provider: openai
+  model_name: gpt-5-mini
+  api_key_env: OPENAI_API_KEY
+  api_base: null
+  temperature: 0.2
+  max_tokens: 512
+  timeout_seconds: 60.0
+  allow_mock_fallback: true
+search:
+  enabled: false
+  provider: stub
+  top_k: 5
+  timeout_seconds: 10.0
+  cache_dir: .agent_moe/cache/search
+sandbox:
+  enabled: true
+  python_bin: python3
+  timeout_seconds: 5.0
+  max_output_chars: 4000
+  working_dir: .agent_moe/sandbox
+experts:
+  expert_names:
+    - cot
+    - debate
+    - react
+    - reflexion
+    - websearch
+    - codetesting
+    - early_exit
+    - ensemble
+training:
+  algorithm: offline_supervised
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  batch_size: 8
+  epochs: 1
+  lambda_cost: 0.01
+  mu_verbosity: 0.002
+  early_exit_bonus: 0.05
+  use_soft_labels: true
+  max_offline_experts: null
+eval:
+  datasets:
+    - gsm8k
+    - hotpotqa
+  split: test
+  limit: 10
+  concurrency: 4
+  benchmark_mode: true
+  cache_path: .agent_moe/eval_cache.jsonl
